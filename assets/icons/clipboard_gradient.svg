@@ -1,0 +1,11 @@
+<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M12.5 3.5C11.1193 3.5 10 4.61929 10 6H9C7.34315 6 6 7.34315 6 9V25.5C6 27.1569 7.34315 28.5 9 28.5H23C24.6569 28.5 26 27.1569 26 25.5V9C26 7.34315 24.6569 6 23 6H22C22 4.61929 20.8807 3.5 19.5 3.5H12.5Z" fill="url(#clip_grad)"/>
+<rect x="12.5" y="5.5" width="7" height="2" rx="1" fill="white"/>
+<path d="M11.75 18L14.75 21L20.75 14.5" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<defs>
+<linearGradient id="clip_grad" x1="6" y1="16" x2="26" y2="16" gradientUnits="userSpaceOnUse">
+<stop stop-color="#1AA7EC"/>
+<stop offset="1" stop-color="#202E97"/>
+</linearGradient>
+</defs>
+</svg>

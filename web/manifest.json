@@ -1,0 +1,11 @@
+{
+  "name": "Mostawa Student App",
+  "short_name": "Mostawa",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#1E3A8A",
+  "description": "Mostawa (مستوى) — Smart Academic Operations & AI Early-Warning Student App.",
+  "orientation": "portrait-primary",
+  "prefer_related_applications": false
+}
