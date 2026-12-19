@@ -10,17 +10,14 @@ final scheduleRepositoryProvider = Provider<ScheduleRepository>((ref) {
   return RemoteScheduleRepository(ref.watch(dioProvider));
 });
 
-List<ScheduleDay> _buildCurrentSchoolWeek() {
+List<ScheduleDay> _buildRollingFiveDays() {
   final now = DateTime.now();
   final todayOnly = DateTime(now.year, now.month, now.day);
-  final sunday = todayOnly.subtract(Duration(days: todayOnly.weekday % 7));
 
   return List.generate(5, (i) {
-    final d = sunday.add(Duration(days: i));
+    final d = todayOnly.add(Duration(days: i - 2));
     final iso = DateFormat('yyyy-MM-dd').format(d);
-    final isToday = d.year == todayOnly.year &&
-        d.month == todayOnly.month &&
-        d.day == todayOnly.day;
+    final isToday = i == 2;
     final formatted = DateFormat('EEEE, MMM d').format(d);
     return ScheduleDay(
       isoDate: iso,
@@ -32,19 +29,19 @@ List<ScheduleDay> _buildCurrentSchoolWeek() {
 }
 
 final activeScheduleWeekDaysProvider = Provider<List<ScheduleDay>>((ref) {
-  return _buildCurrentSchoolWeek();
+  return _buildRollingFiveDays();
 });
 
-final selectedScheduleDayIndexProvider = StateProvider<int>((ref) {
-  final dayIndex = DateTime.now().weekday % 7; // Sun=0 .. Thu=4, Fri=5, Sat=6
-  return dayIndex.clamp(0, 4);
-});
+final selectedScheduleDayIndexProvider = StateProvider<int>((ref) => 2);
 
 final scheduleClassesProvider = FutureProvider<List<ScheduleClass>>((ref) {
   final days = ref.watch(activeScheduleWeekDaysProvider);
   final index = ref.watch(selectedScheduleDayIndexProvider).clamp(0, days.length - 1);
   final day = days[index];
-  return ref.watch(scheduleRepositoryProvider).getScheduleForDate(day.isoDate);
+  return ref.watch(scheduleRepositoryProvider).getScheduleForDate(
+        day.isoDate,
+        weekStart: days.first.isoDate,
+      );
 });
 
 final scheduleCalendarMonthProvider =

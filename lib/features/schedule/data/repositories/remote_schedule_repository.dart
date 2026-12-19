@@ -12,14 +12,17 @@ class RemoteScheduleRepository implements ScheduleRepository {
   final Dio _dio;
 
   @override
-  Future<List<ScheduleClass>> getScheduleForDate(String isoDate) async {
+  Future<List<ScheduleClass>> getScheduleForDate(
+    String isoDate, {
+    String? weekStart,
+  }) async {
     try {
-      final weekStart = _sundayOfWeek(isoDate);
+      final resolvedWeekStart = weekStart ?? _sundayOfWeek(isoDate);
       final response = await _dio.get<dynamic>(
         ApiEndpoints.schedule,
         queryParameters: {
           'date': isoDate,
-          if (weekStart != null) 'week_start': weekStart,
+          if (resolvedWeekStart != null) 'week_start': resolvedWeekStart,
         },
       );
 
