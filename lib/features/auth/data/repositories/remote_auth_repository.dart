@@ -22,15 +22,26 @@ class RemoteAuthRepository implements AuthRepository {
         data: {'identifier': identifier.trim(), 'password': password},
       );
       final data = unwrapApiMap(response.data);
-      final token = (data['token'] ?? data['access_token'] ?? '').toString();
+      final token =
+          (data['token'] ?? data['access_token'] ?? '').toString().trim();
       final mustChangePassword = data['must_change_password'] == true;
       final userRaw = data['user'] ?? data['student'];
-      final userJson = userRaw is Map<String, dynamic>
-          ? userRaw
-          : const <String, dynamic>{};
+      if (token.isEmpty || userRaw is! Map<String, dynamic>) {
+        throw const ApiException(
+          message: 'Invalid login response from server.',
+          statusCode: 401,
+        );
+      }
+      final user = StudentUser.fromJson(userRaw);
+      if (user.id.trim().isEmpty) {
+        throw const ApiException(
+          message: 'Invalid user profile returned by server.',
+          statusCode: 401,
+        );
+      }
       return AuthSession(
         token: token,
-        user: StudentUser.fromJson(userJson),
+        user: user,
         mustChangePassword: mustChangePassword,
       );
     } on DioException catch (e) {
