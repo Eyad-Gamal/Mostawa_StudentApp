@@ -16,7 +16,7 @@ const Map<String, String> enStrings = {
   'welcomeBack': 'Welcome Back',
   'loginSubtitle': 'Login to continue your journey',
   'email': 'Email or Student ID',
-  'emailHint': 'ahmed.hassan@mostawa.edu or C2300562',
+  'emailHint': 'student@school.edu or Student ID',
   'identifierHelper': 'Supports student code, username, national ID, or email',
   'studentOnlyRoleError': 'This app is for student accounts only.',
   'invalidIdentifier': 'Please enter your email, student code, or username',

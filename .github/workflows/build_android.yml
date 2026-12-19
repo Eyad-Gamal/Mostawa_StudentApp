@@ -7,10 +7,20 @@ on:
         description: 'Production API Base URL'
         required: false
         default: 'https://scorpio-server.tail7c581d.ts.net:8443/api/v1'
+  push:
+    branches:
+      - main
+      - master
+    paths:
+      - 'lib/**'
+      - 'android/**'
+      - 'assets/**'
+      - 'pubspec.yaml'
+      - '.github/workflows/build_android.yml'
 
 jobs:
   build-android:
-    name: Build Android Release APK
+    name: Build Android Release (.apk & .aab)
     runs-on: ubuntu-latest
 
     env:
@@ -38,15 +48,26 @@ jobs:
       - name: Run Flutter unit & widget tests
         run: flutter test
 
-      - name: Build Android Release APK
+      - name: Build Android Release APK & AAB
         run: |
           flutter build apk --release \
             --dart-define=API_BASE_URL=${{ env.API_BASE_URL }}
           cp build/app/outputs/flutter-apk/app-release.apk build/app/outputs/flutter-apk/Mostawa-Student-Android.apk
+
+          flutter build appbundle --release \
+            --dart-define=API_BASE_URL=${{ env.API_BASE_URL }}
+          cp build/app/outputs/bundle/release/app-release.aab build/app/outputs/bundle/release/Mostawa-Student-Android.aab
 
       - name: Upload Mostawa-Student-Android.apk artifact
         uses: actions/upload-artifact@v4
         with:
           name: Mostawa-Student-Android-apk
           path: build/app/outputs/flutter-apk/Mostawa-Student-Android.apk
+          retention-days: 30
+
+      - name: Upload Mostawa-Student-Android.aab artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Mostawa-Student-Android-aab
+          path: build/app/outputs/bundle/release/Mostawa-Student-Android.aab
           retention-days: 30

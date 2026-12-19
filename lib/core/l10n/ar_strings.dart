@@ -16,7 +16,7 @@ const Map<String, String> arStrings = {
   'welcomeBack': 'مرحباً بعودتك',
   'loginSubtitle': 'سجّل الدخول لمتابعة رحلتك التعليمية',
   'email': 'البريد الإلكتروني أو رقم الطالب',
-  'emailHint': 'ahmed.hassan@mostawa.edu أو C2300562',
+  'emailHint': 'البريد الإلكتروني أو كود الطالب',
   'identifierHelper': 'يمكنك الدخول برقم الطالب أو اسم المستخدم أو الرقم القومي أو البريد',
   'studentOnlyRoleError': 'هذا التطبيق مخصص لحسابات الطلاب فقط.',
   'invalidIdentifier': 'يرجى إدخال رقم الطالب أو اسم المستخدم أو البريد الإلكتروني',

@@ -13,21 +13,37 @@ class HelpSupportScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final ext = context.mostawaTheme;
+    final isArabic = Localizations.localeOf(context).languageCode == 'ar';
 
-    const faqs = [
-      (
-        'How do I mark my classroom attendance?',
-        'Open Quick Scan from the Home top bar or tap Scan to Attend inside an active class card in your Schedule, then point your camera at the teacher’s dynamic QR code.'
-      ),
-      (
-        'What file types are supported for assignments?',
-        'You can upload PDF, Word (.doc, .docx), and Excel (.xls, .xlsx) files directly from your device before the deadline.'
-      ),
-      (
-        'How do AI Learning Gap Insights work?',
-        'When a quiz score falls below the expected mastery threshold, Mostawa analyzes missed concepts and builds a tailored study plan.'
-      ),
-    ];
+    final faqs = isArabic
+        ? const [
+            (
+              'كيف أسجّل حضوري في الحصة؟',
+              'افتح الماسح السريع من الشريط العلوي في الصفحة الرئيسية أو اضغط «مسح لتسجيل الحضور» داخل بطاقة الحصة النشطة في الجدول، ثم وجّه الكاميرا نحو رمز QR الديناميكي الخاص بالمعلم.'
+            ),
+            (
+              'ما صيغ الملفات المدعومة لتسليم الواجبات؟',
+              'يمكنك رفع ملفات PDF وWord (.doc, .docx) والصور (PNG, JPG) والملفات المضغوطة (ZIP) مباشرة من جهازك قبل انتهاء الموعد.'
+            ),
+            (
+              'كيف تعمل رؤى فجوات التعلم بالذكاء الاصطناعي؟',
+              'عندما تقل درجة الاختبار عن مستوى الإتقان المطلوب، يحلّل «مستوى» المفاهيم غير المتقنة ويقترح خطة مذاكرة مخصصة.'
+            ),
+          ]
+        : const [
+            (
+              'How do I mark my classroom attendance?',
+              'Open Quick Scan from the Home top bar or tap Scan to Attend inside an active class card in your Schedule, then point your camera at the teacher’s dynamic QR code.'
+            ),
+            (
+              'What file types are supported for assignments?',
+              'You can upload PDF, Word (.doc, .docx), image (PNG, JPG), and ZIP files directly from your device before the deadline.'
+            ),
+            (
+              'How do AI Learning Gap Insights work?',
+              'When a quiz score falls below the expected mastery threshold, Mostawa analyzes missed concepts and builds a tailored study plan.'
+            ),
+          ];
 
     return Scaffold(
       appBar: MostawaAppBar(title: context.tr('helpAndSupport')),
@@ -47,12 +63,16 @@ class HelpSupportScreen extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'Need Academic or Technical Help?',
+                        isArabic
+                            ? 'تحتاج مساعدة أكاديمية أو تقنية؟'
+                            : 'Need Academic or Technical Help?',
                         style: Theme.of(context).textTheme.titleMedium,
                       ),
                       const SizedBox(height: 4),
                       Text(
-                        'Contact support@mostawa.edu or your school coordinator.',
+                        isArabic
+                            ? 'تواصل مع منسّق مدرستك أو فريق الدعم الفني.'
+                            : 'Contact your school coordinator or technical support team.',
                         style: Theme.of(context)
                             .textTheme
                             .bodySmall

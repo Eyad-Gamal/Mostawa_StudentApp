@@ -14,6 +14,7 @@ class AboutMostawaScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final ext = context.mostawaTheme;
+    final isArabic = Localizations.localeOf(context).languageCode == 'ar';
 
     return Scaffold(
       appBar: MostawaAppBar(title: context.tr('aboutMostawa')),
@@ -26,7 +27,9 @@ class AboutMostawaScreen extends StatelessWidget {
           ),
           const SizedBox(height: 12),
           Text(
-            'Version ${AppConfig.appVersion}',
+            isArabic
+                ? 'الإصدار ${AppConfig.appVersion}'
+                : 'Version ${AppConfig.appVersion}',
             textAlign: TextAlign.center,
             style: Theme.of(context)
                 .textTheme
@@ -40,12 +43,16 @@ class AboutMostawaScreen extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Smart Academic Operations & AI Early-Warning Platform',
+                  isArabic
+                      ? 'منصة ذكية للعمليات الأكاديمية والإنذار المبكر بالذكاء الاصطناعي'
+                      : 'Smart Academic Operations & AI Early-Warning Platform',
                   style: Theme.of(context).textTheme.titleMedium,
                 ),
                 const SizedBox(height: 10),
                 Text(
-                  'Mostawa (مستوى) empowers students to track daily schedules, verify classroom attendance via dynamic QR codes, submit assignments, complete timed quizzes, and close learning gaps early with AI-driven study plans.',
+                  isArabic
+                      ? 'تمكّن منصة «مستوى» الطلاب من متابعة جدولهم الدراسي اليومي، وتسجيل الحضور عبر رمز QR الديناميكي، وتسليم الواجبات، وأداء الاختبارات الموقوتة، ومعالجة فجوات التعلم مبكراً بخطط مذاكرة مدعومة بالذكاء الاصطناعي.'
+                      : 'Mostawa (مستوى) empowers students to track daily schedules, verify classroom attendance via dynamic QR codes, submit assignments, complete timed quizzes, and close learning gaps early with AI-driven study plans.',
                   style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                         color: ext.mutedColor,
                         height: 1.5,

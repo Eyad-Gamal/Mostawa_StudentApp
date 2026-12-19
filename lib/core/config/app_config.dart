@@ -11,8 +11,17 @@ class AppConfig {
   );
 
   /// Public health check URL for server reachability diagnostics.
-  static const String healthCheckUrl =
-      'https://scorpio-server.tail7c581d.ts.net:8443/up';
+  /// Automatically derives from [apiBaseUrl] unless overridden via
+  /// `--dart-define=HEALTH_CHECK_URL=https://...`.
+  static String get healthCheckUrl {
+    const override = String.fromEnvironment('HEALTH_CHECK_URL');
+    if (override.isNotEmpty) return override;
+    final uri = Uri.tryParse(apiBaseUrl);
+    if (uri != null && uri.hasScheme && uri.host.isNotEmpty) {
+      return uri.replace(path: '/up', query: null, fragment: null).toString();
+    }
+    return 'https://scorpio-server.tail7c581d.ts.net:8443/up';
+  }
 
   static const Duration connectTimeout = Duration(seconds: 20);
   static const Duration receiveTimeout = Duration(seconds: 20);
